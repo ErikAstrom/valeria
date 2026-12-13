@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Julafton hos oss · God jul & Feliz Navidad</title>
+  <meta name="robots" content="noindex">
+  <script>
+    // Sidan ligger i mappen /jul/. Utan snedstreck i slutet (/jul) hittas inte style.css, bilderna osv.
+    if (!/\/$|\.html$/.test(location.pathname)) location.replace(location.pathname + "/" + location.search + location.hash);
+  </script>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⭐</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bunting" aria-hidden="true"></div>
+
+  <header class="hero">
+    <p class="eyebrow">God jul · ¡Feliz Navidad!</p>
+    <h1>Julen närmar sig</h1>
+    <p class="lede">Välkommen kära familj hem till oss på julafton!</p>
+
+    <div class="countdown" id="countdown" aria-live="polite">
+      <div><span id="cd-days">–</span><small>dagar</small></div>
+      <div><span id="cd-hours">–</span><small>timmar</small></div>
+      <div><span id="cd-mins">–</span><small>minuter</small></div>
+      <div><span id="cd-secs">–</span><small>sekunder</small></div>
+    </div>
+    <p class="countdown-label" id="countdown-label">kvar till julafton</p>
+
+    <figure class="hero-photo"><img src="images/hero.jpg" alt="Liten tomtenisse bakar pepparkakor"></figure>
+  </header>
+
+  <main>
+    <section id="tomte" class="card tomte split">
+      <div>
+      <h2><span class="star" aria-hidden="true">★</span> Hemlig tomte</h2>
+
+      <div id="tomte-closed" hidden>
+        <p>Dragningen är inte gjord än. Titta in igen snart!</p>
+      </div>
+
+      <form id="tomte-form" hidden>
+        <p>Välj ditt namn och skriv lösenordet du fick, så får du se vem du ska köpa en julklapp till. Julklappen får kosta <strong>max 200 kr</strong>.</p>
+        <label for="who">Vem är du?</label>
+        <select id="who">
+          <option value="">Välj ditt namn…</option>
+        </select>
+        <label for="password">Lösenord</label>
+        <input id="password" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="..se skickat SMS för ditt lösenord">
+        <button type="submit" id="reveal-btn">Visa min mottagare</button>
+        <p class="error" id="error" role="alert"></p>
+      </form>
+
+      <div id="tomte-result" class="result" hidden>
+        <p class="result-hi">Hej <strong id="result-giver"></strong>! Du ska köpa en julklapp till</p>
+        <p class="result-name" id="result-receiver"></p>
+        <p class="hint">Psst! Håll det hemligt. Max 200 kr.</p>
+        <button type="button" class="secondary" id="hide-btn">Dölj igen</button>
+      </div>
+      </div>
+      <div class="prints">
+        <figure class="photo"><img src="images/forra-julen.jpg" alt="Lucia framför julgranen"></figure>
+        <figure class="photo"><img src="images/kalle-anka.jpg" alt="Pulkaåkning i snön"></figure>
+      </div>
+    </section>
+
+    <section id="julklappsleken" class="card leken">
+      <h2><span class="dice" aria-hidden="true">🎲</span> Julklappsleken</h2>
+      <p>Utöver hemliga tomten tar alla med sig <strong>en inslagen julklapp för max 200 kr</strong>. Den är inte till någon särskild, så köp något som vem som helst kan bli glad av (eller skratta åt).</p>
+      <p class="hint">Glöm inte: slå in klappen så att ingen kan gissa vad det är.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>God jul och gott nytt år · Feliz Navidad y próspero Año Nuevo</p>
+  </footer>
+  <div class="bunting bunting-bottom" aria-hidden="true"></div>
+
+  <script src="assignments.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
